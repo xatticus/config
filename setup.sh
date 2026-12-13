@@ -41,6 +41,7 @@ cp tmux/.tmux.conf $HOME/.tmux.conf
 
 echo "Installing neovim..."
 brew install neovim # macOS
+brew install tree-sitter-cli # macOS
 sudo pacman -S neovim # Arch Linux
 sudo apt install neovim # Ubuntu
 
