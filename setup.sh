@@ -1,0 +1,56 @@
+#!/bin/sh
+
+# Overwrite ~/.zshrc
+
+
+# Overwrite ~/.zshenv
+
+
+# Overwrite ~/.bashrc
+
+
+echo "Updating package manager repositories..."
+sudo pacman -Syu # Arch Linux
+sudo apt update && sudo apt upgrade # Ubuntu
+
+echo "Installing developer tools..."
+xcode-select --install # macOS
+sudo pacman -S base-devel # Arch Linux
+sudo apt install build-essential # Ubuntu
+
+echo "Installing Homebrew"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+echo "Installing ghostty"
+brew install --cask ghostty # macOS
+sudo pacman -S ghostty # Arch Linux
+sudo apt install ghostty # Ubuntu
+
+# Overwrite ghostty config files
+mkdir -p $HOME/.config/ghostty
+cp ghostty/config $HOME/.config/ghostty/config
+
+echo "Installing tmux..."
+brew install tmux # macOS
+sudo pacman -S tmux # Arch Linux
+sudo apt install tmux # Ubuntu
+
+# Overwrite tmux config files
+cp -r tmux/.tmux $HOME
+cp tmux/.tmux.conf $HOME/.tmux.conf
+
+echo "Installing neovim..."
+brew install neovim # macOS
+sudo pacman -S neovim # Arch Linux
+sudo apt install neovim # Ubuntu
+
+# Overwrite neovim config files
+cp -r nvim $HOME/.config
+
+echo "Installing Firefox..."
+brew install --cask firefox # macOS
+sudo pacman -S firefox # Arch Linux
+sudo apt install firefox # Ubuntu
+
+echo "Setup complete!"
+

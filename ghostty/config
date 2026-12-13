@@ -1,0 +1,30 @@
+# Ghostty config
+
+theme = After Hours 
+
+# Black
+background-opacity = 0.7
+background-blur = true
+
+minimum-contrast = 3
+
+# Magenta
+cursor-color = #F59E0B
+cursor-opacity = 1
+cursor-style = bar
+
+notify-on-command-finish = always
+
+window-theme = dark
+window-save-state = never
+
+clipboard-read = allow
+clipboard-write = allow
+
+macos-icon = glass
+macos-titlebar-style = hidden
+macos-option-as-alt = left
+
+auto-update = check
+
+
