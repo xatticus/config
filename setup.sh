@@ -1,13 +1,13 @@
 #!/bin/sh
 
 # Overwrite ~/.zshrc
-
+cp env/.zshrc $HOME/.zshrc
 
 # Overwrite ~/.zshenv
-
+cp env/.zshenv $HOME/.zshenv
 
 # Overwrite ~/.bashrc
-
+cp env/.bashrc $HOME/.bashrc
 
 echo "Updating package manager repositories..."
 sudo pacman -Syu # Arch Linux
@@ -17,6 +17,8 @@ echo "Installing developer tools..."
 xcode-select --install # macOS
 sudo pacman -S base-devel # Arch Linux
 sudo apt install build-essential # Ubuntu
+sudo pacman -S git # Arch Linux
+sudo apt install git # Ubuntu
 
 echo "Installing Homebrew"
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
