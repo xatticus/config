@@ -36,7 +36,7 @@ sudo pacman -S tmux # Arch Linux
 sudo apt install tmux # Ubuntu
 
 # Overwrite tmux config files
-cp -r tmux/.tmux $HOME
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 cp tmux/.tmux.conf $HOME/.tmux.conf
 
 echo "Installing neovim..."
