@@ -2,17 +2,30 @@
 
 set -e
 
-cp $HOME/.zshrc $HOME/Projects/config/.zshrc
-cp $HOME/.zshenv $HOME/Projects/config/.zshenv
+if [ -f "$HOME/.zshrc" ]; then
+	cp $HOME/.zshrc $HOME/Projects/config/env/.zshrc
+fi
 
-cp $HOME/.bashrc $HOME/Projects/config/.bashrc
+if [ -f "$HOME/.zshenv" ]; then
+	cp $HOME/.zshenv $HOME/Projects/config/env/.zshenv
+fi
 
-cp $HOME/.config/ghostty/config $HOME/Projects/config/ghostty/config
+if [ -f "$HOME/.bashrc" ]; then
+	cp $HOME/.bashrc $HOME/Projects/config/env/.bashrc
+fi
 
-cp $HOME/.tmux.conf $HOME/Projects/config/tmux/.tmux.conf
+if [ -f "$HOME/.config/ghostty/config" ]; then
+	cp $HOME/.config/ghostty/config $HOME/Projects/config/ghostty/config
+fi
 
-rm -rf $HOME/Projects/config/nvim
-cp -r $HOME/.config/nvim $HOME/Projects/config/
+if [ -f "$HOME/.tmux.conf" ]; then
+	cp $HOME/.tmux.conf $HOME/Projects/config/tmux/.tmux.conf
+fi
+
+if [ -d "$HOME/.config/nvim" ]; then
+	rm -rf $HOME/Projects/config/nvim
+	cp -r $HOME/.config/nvim $HOME/Projects/config/
+fi
 
 cd $HOME/Projects/config
 git pull
