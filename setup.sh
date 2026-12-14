@@ -34,11 +34,11 @@ sudo pacman -S zsh # Arch Linux
 sudo apt install zsh -y # Ubuntu
 chsh -s $(which zsh) # Linux
 
-# Overwrite ~/.zshrc
-cp $HOME/Projects/config/env/.zshrc $HOME/.zshrc
-nux
-# Overwrite ~/.zshenv
-cp $HOME/Projects/config/env/.zshenv $HOME/.zshenv
+printf "# .zshrc\n# This file is run each time an interactive shell is started\n\nPROMPT='%F{yellow}[%f%F{magenta}%n%f%F{yellow}@%f%F{cyan}macos%f%F{yellow}]%f %F{yellow}>%f '\n\n" > $HOME/.zshrc # macOS
+
+printf "# .zshrc\n# This file is run each time an interactive shell is started\n\nPROMPT='%F{yellow}[%f%F{magenta}%n%f%F{yellow}@%f%F{cyan}arch%f%F{yellow}]%f %F{yellow}>%f '\n\n" > $HOME/.zshrc # Arch Linux
+
+printf "# .zshrc\n# This file is run each time an interactive shell is started\n\nPROMPT='%F{yellow}[%f%F{magenta}%n%f%F{yellow}@%f%F{cyan}ubuntu%f%F{yellow}]%f %F{yellow}>%f '\n\n" > $HOME/.zshrc # Ubuntu
 
 echo "Installing Homebrew"
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" # macOS

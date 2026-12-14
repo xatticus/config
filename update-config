@@ -2,18 +2,6 @@
 
 set -e
 
-if [ -f "$HOME/.zshrc" ]; then
-	cp $HOME/.zshrc $HOME/Projects/config/env/.zshrc
-fi
-
-if [ -f "$HOME/.zshenv" ]; then
-	cp $HOME/.zshenv $HOME/Projects/config/env/.zshenv
-fi
-
-if [ -f "$HOME/.bashrc" ]; then
-	cp $HOME/.bashrc $HOME/Projects/config/env/.bashrc
-fi
-
 if [ -f "$HOME/.config/ghostty/config" ]; then
 	cp $HOME/.config/ghostty/config $HOME/Projects/config/ghostty/config
 fi
@@ -30,6 +18,6 @@ fi
 cd $HOME/Projects/config
 git pull
 git add .
-git commit -m "update"
+git commit -m "Update"
 git push -u origin main
 
